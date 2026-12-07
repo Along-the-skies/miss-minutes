@@ -5,3 +5,52 @@
 @media(max-width:850px){.main-grid{grid-template-columns:1fr 330px;gap:18px}.left-rail{display:none}.stage{padding-top:8px}.character-stage{height:410px}.chat-panel{height:calc(100vh - 140px);min-height:600px}.quick-prompts{max-width:480px}}
 @media(max-width:650px){.app-shell{padding:0 13px 13px}.topbar{height:66px}.brand-title{font-size:10px;letter-spacing:1px}.brand-sub{font-size:7px}.status{display:none}.main-grid{display:flex;flex-direction:column;padding:17px 0 14px;gap:13px}.stage{padding:0}.stage-heading h1{font-size:29px;margin-top:6px}.stage-heading p{font-size:11px}.character-stage{height:330px;margin-top:-2px}.mascot-wrap{width:min(78vw,290px)}.orbit-one{width:290px;height:110px}.orbit-two{width:310px;height:130px}.quick-prompts{margin:0 0 7px;gap:6px}.quick-label{width:100%;text-align:center}.prompt-pill{font-size:9px;padding:7px 9px}.chat-panel{height:56vh;min-height:430px;max-height:620px}.chat-head{height:55px}.messages{padding:13px}.bottomline{font-size:6px;gap:8px}.bottomline span:nth-child(2){display:none}.bottomline span:last-child{margin-left:auto}.icon-btn{width:31px;height:31px}.brand-mark{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Dark theme */
+.app-shell.theme-dark{--ink:#eee7dc;--muted:#b1a595;--line:#393a40;background:radial-gradient(ellipse at 48% 43%,#272a32 0,#20232a 55%,#191b21 100%);color:var(--ink)}
+.theme-dark .topbar{border-color:#3b3b40}
+.theme-dark .brand-mark{border-color:#f0d4b5;box-shadow:3px 3px 0 #111318}
+.theme-dark .brand-sub,.theme-dark .rail-label,.theme-dark .stage-heading p,.theme-dark .rail-note,.theme-dark .rail-bottom,.theme-dark .quick-label,.theme-dark .stage-caption,.theme-dark .bottomline{color:#a79b8c}
+.theme-dark .status{color:#a7c38b}
+.theme-dark .icon-btn{background:#292c34;border-color:#454650;color:#d0c2ae}
+.theme-dark .icon-btn:hover{border-color:#e69a62;color:#ffb776}
+.theme-dark .rail-divider,.theme-dark .bottomline{border-color:#3b3b40}
+.theme-dark .status-card,.theme-dark .prompt-pill{background:#272a31;border-color:#41434a;color:#e4dacb}
+.theme-dark .status-icon{background:#303a31;color:#a7c38b}
+.theme-dark .status-card small,.theme-dark .profile-card small{color:#a99e90}
+.theme-dark .rail-note{border-color:#d88954}
+.theme-dark .rail-note svg{color:#f1a46d}
+.theme-dark .eyebrow{color:#f0a16a}
+.theme-dark .stage-glow{background:radial-gradient(circle,#ff9f4c26 0,#ffae5c12 46%,transparent 72%)}
+.theme-dark .orbit{border-color:#99836755}
+.theme-dark .floor-shadow{background:#07080c6e}
+.theme-dark .emotion-chip{background:#292a30;border-color:#4b4640;color:#f0b17e}
+.theme-dark .prompt-pill:hover{border-color:#e6a16c}
+.theme-dark .prompt-pill span,.theme-dark .message-label span{color:#f0a16a}
+.theme-dark .chat-panel{background:#22252c;border-color:#41434a;box-shadow:0 16px 50px #0005}
+.theme-dark .chat-head,.theme-dark .chat-footer{border-color:#3c3e45}
+.theme-dark .chat-title{color:#e7decf}
+.theme-dark .chat-sub,.theme-dark .message-label{color:#aa9d8b}
+.theme-dark .live-tag{background:#303a31;border-color:#46553d;color:#b5cf98}
+.theme-dark .messages{scrollbar-color:#55515a transparent}
+.theme-dark .welcome-icon{background:#3b3029;color:#ffad6f;border-color:#554337}
+.theme-dark .welcome-note p{color:#b7ac9d}
+.theme-dark .welcome-note>span{color:#a99c89}
+.theme-dark .message-bubble,.theme-dark .typing{background:#30333b;color:#e5dccf}
+.theme-dark .message.assistant .message-bubble{border-color:#41434a}
+.theme-dark .message.user .message-bubble{background:#e96f26;color:#fff7ed}
+.theme-dark .typing i{background:#f0a16a}
+.theme-dark .composer{background:#292c33;border-color:#45464c}
+.theme-dark .composer textarea{color:#efe7da}
+.theme-dark .composer textarea::placeholder{color:#9f978d}
+.theme-dark .composer-foot{color:#a99e90}
+.theme-dark .composer-foot kbd{border-color:#54545a}
+.theme-dark .muted{color:#89878a}
+.theme-dark .chat-footer{color:#aaa092}
+.theme-dark .chat-footer svg{color:#a7c38b}
+.theme-dark .chat-footer button{color:#f0a16a}
+.theme-dark .error-note{background:#3b2928;border-color:#70433b;color:#ffb6a0}
+.theme-dark .password-pop{background:#292c33;border-color:#4a4743;box-shadow:0 12px 30px #0006}
+.theme-dark .password-pop label,.theme-dark .password-pop small{color:#b9aa98}
+.theme-dark .password-pop input{background:#202229;border-color:#494a50;color:#efe7da}
+.theme-dark .bottomline{border-color:#3b3b40}

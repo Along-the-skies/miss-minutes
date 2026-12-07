@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Send, Trash2, Clock3, ShieldCheck, Sparkles, Volume2, VolumeX, RotateCcw } from 'lucide-react';
+import { Send, Trash2, Clock3, ShieldCheck, Sparkles, Volume2, VolumeX, RotateCcw, Sun, Moon } from 'lucide-react';
 import Character from '@/components/Character';
 import type { Action, ChatMessage, Emotion } from '@/lib/types';
 
@@ -18,12 +18,14 @@ export default function Home() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [sound, setSound] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     try { const saved = localStorage.getItem('tva-chat-history'); if (saved) setMessages(JSON.parse(saved)); } catch {}
     const savedPass = sessionStorage.getItem('tva-pass'); if (savedPass) setPassword(savedPass);
+    setDarkMode(localStorage.getItem('tva-theme') === 'dark');
   }, []);
   useEffect(() => { localStorage.setItem('tva-chat-history', JSON.stringify(messages)); endRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
 
@@ -46,11 +48,19 @@ export default function Home() {
   function clearChat() { setMessages([]); setEmotion('happy'); setAction('bounce'); window.setTimeout(() => { setEmotion('idle'); setAction('float'); }, 1000); }
   function onKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }
 
-  return <main className="app-shell">
+  function toggleTheme() {
+    setDarkMode(current => {
+      const next = !current;
+      localStorage.setItem('tva-theme', next ? 'dark' : 'light');
+      return next;
+    });
+  }
+
+  return <main className={`app-shell${darkMode ? ' theme-dark' : ''}`}>
     <div className="grain" />
     <header className="topbar">
       <div className="brand"><div className="brand-mark"><Clock3 size={21}/></div><div><div className="brand-title">TIME VARIANCE AUTHORITY</div><div className="brand-sub">PERSONAL ASSISTANT TERMINAL <span>•</span> SECTOR 01</div></div></div>
-      <div className="top-actions"><span className="status"><i/> SYSTEM ONLINE</span><button className="icon-btn" title="Toggle spoken replies" onClick={() => setSound(v => !v)}>{sound ? <Volume2 size={17}/> : <VolumeX size={17}/>}</button><button className="icon-btn" title="Clear conversation" onClick={clearChat}><Trash2 size={17}/></button></div>
+      <div className="top-actions"><span className="status"><i/> SYSTEM ONLINE</span><button className="icon-btn" title={darkMode ? 'Switch to light theme' : 'Switch to dark theme'} aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'} onClick={toggleTheme}>{darkMode ? <Sun size={17}/> : <Moon size={17}/>}</button><button className="icon-btn" title="Toggle spoken replies" onClick={() => setSound(v => !v)}>{sound ? <Volume2 size={17}/> : <VolumeX size={17}/>}</button><button className="icon-btn" title="Clear conversation" onClick={clearChat}><Trash2 size={17}/></button></div>
     </header>
 
     <section className="main-grid">
