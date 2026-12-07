@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
     if (!safeMessages.length || safeMessages[safeMessages.length - 1].role !== 'user') return NextResponse.json({ error: 'Send a message first.' }, { status: 400 });
     const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
     const completion = await groq.chat.completions.create({
-      model: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+      model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
       temperature: 0.75,
       max_tokens: 900,
       response_format: { type: 'json_object' },
